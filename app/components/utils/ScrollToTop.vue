@@ -41,9 +41,8 @@ onUnmounted(() => {
     right: 32px;
     width: 44px;
     height: 44px;
-    border-radius: 50%;
-    background-color: var(--primary-dark-gray);
-    border: 1px solid var(--light-gray-border);
+    background-color: var(--ink);
+    border: 1px solid var(--muted);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -53,22 +52,22 @@ onUnmounted(() => {
 }
 
 .scroll-to-top:hover {
-    border-color: var(--white-gray);
-    background-color: var(--footer-background-color);
+    border-color: var(--white);
+    background-color: var(--ink-deep);
 }
 
 .chevron-up {
     display: block;
     width: 10px;
     height: 10px;
-    border-left: 2px solid var(--light-gray-text-color);
-    border-top: 2px solid var(--light-gray-text-color);
+    border-left: 2px solid var(--paper);
+    border-top: 2px solid var(--paper);
     transform: rotate(45deg) translateY(3px);
     transition: border-color 0.2s ease;
 }
 
 .scroll-to-top:hover .chevron-up {
-    border-color: var(--white-gray);
+    border-color: var(--white);
 }
 
 .fade-enter-active,

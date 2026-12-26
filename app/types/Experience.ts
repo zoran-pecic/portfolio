@@ -3,6 +3,4 @@ export interface Experience {
     role: string;
     period: string;
     description: string;
-    highlight?: boolean;
-    isEducation?: boolean;
 }

@@ -1,8 +1,8 @@
 // Evaluated at build time so the meta description refreshes on each deploy.
 // Keep the start year in sync with app/composables/useYearsOfExperience.ts
 const yearsOfExperience = new Date().getFullYear() - 2017;
-const title = 'Zoran Pecic, Team Lead and Full-Stack Engineer';
-const description = `Portfolio of Zoran Pecic, Team Lead and Full-Stack Engineer with ${yearsOfExperience}+ years of experience building platforms with Python, Django, FastAPI and Vue.`;
+const title = 'Zoran Pecić, Team Lead and Full-Stack Engineer';
+const description = `Portfolio of Zoran Pecić, Team Lead and Full-Stack Engineer with ${yearsOfExperience}+ years of experience building platforms with Python, Django, FastAPI and Vue.`;
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -20,16 +20,11 @@ export default defineNuxtConfig({
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/images/logo.svg' },
         { rel: 'canonical', href: 'https://zoran.pecic.dev' },
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        {
-          rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Courier+Prime:wght@400;700&family=Unica+One&display=swap',
-        },
+        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/archivo-latin.woff2', crossorigin: '' },
       ],
       meta: [
         { name: 'description', content: description },
-        { name: 'theme-color', content: '#222222' },
+        { name: 'theme-color', content: '#F4F4F2' },
         { property: 'og:title', content: title },
         { property: 'og:description', content: description },
         { property: 'og:type', content: 'website' },
@@ -46,7 +41,8 @@ export default defineNuxtConfig({
           innerHTML: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'Person',
-            name: 'Zoran Pecic',
+            name: 'Zoran Pecić',
+            alternateName: 'Zoran Pecic',
             url: 'https://zoran.pecic.dev',
             jobTitle: 'Team Lead & Full-Stack Engineer',
             worksFor: {
