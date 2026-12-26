@@ -35,8 +35,8 @@ onUnmounted(() => {
     left: 0;
     right: 0;
     height: 2px;
-    /* mid-gray: stays visible over both dark hero and white sections (header scrolls away) */
-    background-color: var(--darker-light-gray);
+    /* mid-gray: stays visible over both dark and light sections */
+    background-color: #8A8A88;
     transform-origin: 0 0;
     transform: scaleX(0);
     z-index: 999; /* below the mobile menu overlay (1000) */

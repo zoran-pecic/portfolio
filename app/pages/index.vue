@@ -6,24 +6,23 @@
             <IntroSection/>
             <AboutSection/>
             <WhatIDoSection/>
-            <ExperienceSection/>
-            <FeaturedProjectsSection/>
             <WorkHighlightsSection/>
+            <FeaturedProjectsSection/>
+            <ExperienceSection/>
             <TechStack/>
         </main>
         <Footer/>
         <ScrollToTop/>
         <ScrollProgress/>
-        <ClientOnly>
-            <FontSwitcher/>
-        </ClientOnly>
     </MotionConfig>
 </template>
 
 <script setup lang="ts">
-import { useScrollAnimation } from '~/composables/useScrollAnimation';
-
-useScrollAnimation();
+// The loading screen has to cover the page before Vue arrives, so its code goes straight into the HTML.
+if (import.meta.server) {
+    const { default: loadingScreen } = await import('~/loading/loading-screen.js?raw');
+    useHead({ script: [{ innerHTML: loadingScreen, tagPosition: 'bodyOpen' }] });
+}
 </script>
 
 <style scoped>
@@ -33,8 +32,8 @@ useScrollAnimation();
     top: 0;
     z-index: 9999;
     padding: 8px 16px;
-    background-color: var(--white-gray);
-    color: var(--primary-dark-gray);
+    background-color: var(--white);
+    color: var(--ink);
     font-size: 0.85rem;
     text-decoration: none;
     border-radius: 0 0 4px 0;

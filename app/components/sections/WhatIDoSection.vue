@@ -1,19 +1,9 @@
 <template>
-    <section id="what-i-do" class="section section-muted">
-        <div class="container">
-            <h2 class="section-title animate-on-scroll">What I do</h2>
-
-            <dl class="skills-grid">
-                <div
-                    v-for="(skill, index) in skills"
-                    :key="skill.name"
-                    class="skill animate-on-scroll"
-                    :style="{ '--i': index }"
-                >
-                    <dt class="skill-name">{{ skill.name }}</dt>
-                    <dd class="skill-text">{{ skill.text }}</dd>
-                </div>
-            </dl>
+    <section id="what-i-do" class="layers">
+        <h2>What I do</h2>
+        <div v-for="skill in skills" :key="skill.name" class="layer">
+            <h3>{{ skill.name }}</h3>
+            <p>{{ skill.text }}</p>
         </div>
     </section>
 </template>
@@ -40,35 +30,58 @@ const skills = [
 </script>
 
 <style scoped>
-.skills-grid {
+.layers h2 {
+    padding: 0 var(--gutter) 32px;
+}
+
+/* Full-width layers of the same block, darker with depth */
+.layer {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px clamp(32px, 5vw, 72px);
-    margin-top: 16px;
+    grid-template-columns: 7fr 5fr;
+    gap: 12px 32px;
+    align-items: center;
+    padding: clamp(24px, 3.4vw, 52px) var(--gutter);
+    color: var(--white);
+    background-color: var(--ink-deep);
+    transition: padding-left 0.45s var(--easing);
 }
 
-.skill {
-    border-top: 1px solid var(--rule-light);
-    padding-top: 20px;
+.layer:nth-of-type(1) {
+    background-color: #5F5F5E;
 }
 
-.skill-name {
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    color: var(--description-dark-title);
+.layer:nth-of-type(2) {
+    background-color: #474747;
 }
 
-.skill-text {
-    margin-top: 10px;
-    max-width: 48ch;
-    line-height: 1.7;
-    color: var(--description-light-gray-color);
+.layer:nth-of-type(3) {
+    background-color: #2F2F2F;
 }
 
-@media only screen and (max-width: 640px) {
-    .skills-grid {
+.layer h3 {
+    font-size: clamp(28px, 5.2vw, 84px);
+    font-stretch: 125%;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+}
+
+.layer p {
+    max-width: 46ch;
+}
+
+@media (hover: hover) {
+    .layer:hover {
+        padding-left: calc(var(--gutter) + 28px);
+    }
+}
+
+@media only screen and (max-width: 760px) {
+    .layer {
         grid-template-columns: 1fr;
-        gap: 28px;
+    }
+
+    .layer h3 {
+        font-size: 11.6vw;
     }
 }
 </style>

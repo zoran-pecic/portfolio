@@ -1,24 +1,16 @@
 <template>
-    <section id="experience" class="section experience-section">
-        <div class="container">
-            <h2 class="section-title animate-on-scroll">Experience</h2>
-
-            <ol class="timeline" aria-label="Career timeline">
-                <li
-                    v-for="(item, index) in timeline"
-                    :key="item.company"
-                    class="timeline-entry animate-on-scroll"
-                    :class="{ 'is-education': item.isEducation }"
-                    :style="{ '--i': index }"
-                >
-                    <span class="timeline-dot" :class="{ 'dot-active': item.highlight }" aria-hidden="true"></span>
-                    <p class="meta entry-period">{{ item.period }}</p>
+    <section id="experience" class="experience">
+        <h2>Experience</h2>
+        <ol aria-label="Career timeline">
+            <li v-for="item in timeline" :key="item.company" class="entry">
+                <p class="entry-period">{{ item.period }}</p>
+                <div>
                     <h3 class="entry-role">{{ item.role }}</h3>
                     <p class="entry-company">{{ item.company }}</p>
-                    <p class="entry-description">{{ item.description }}</p>
-                </li>
-            </ol>
-        </div>
+                </div>
+                <p>{{ item.description }}</p>
+            </li>
+        </ol>
     </section>
 </template>
 
@@ -31,7 +23,6 @@ const timeline: Experience[] = [
         role: 'Team Lead',
         period: '2023 to present',
         description: 'Leading engineers building the platform that connects consumers with clean energy. Progressed from Software Engineer to Senior to Team Lead. Python, Django, Vue, PostgreSQL, Celery, GCP.',
-        highlight: true,
     },
     {
         company: 'mindnow AG / Holycode',
@@ -50,74 +41,47 @@ const timeline: Experience[] = [
         role: 'BE Computer Science',
         period: '2014 to 2018',
         description: 'Bachelor of Engineering in Computer Science. Exchange semester at Malardalen University, Vasteras, Sweden.',
-        isEducation: true,
     },
 ]
 </script>
 
 <style scoped>
-.experience-section {
-    background-color: var(--primary-dark-gray);
-    color: var(--white-gray);
+.experience {
+    padding: clamp(80px, 11vw, 170px) var(--gutter) clamp(40px, 6vw, 90px);
 }
 
-.timeline {
-    list-style: none;
-    max-width: 640px;
-    margin-top: 16px;
+.experience h2 {
+    margin-bottom: clamp(36px, 5vw, 72px);
 }
 
-.timeline-entry {
-    position: relative;
-    padding-left: 32px;
-    padding-bottom: 40px;
-    border-left: 1px solid var(--light-gray-border);
-}
-
-.timeline-entry:last-child {
-    padding-bottom: 0;
-    border-left-color: transparent;
-}
-
-.timeline-dot {
-    position: absolute;
-    left: -5px;
-    top: 6px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background-color: var(--darker-light-gray);
-}
-
-.dot-active {
-    background-color: var(--white-gray);
+.entry {
+    display: grid;
+    grid-template-columns: 5fr 4fr 5fr;
+    gap: 8px 32px;
+    padding-bottom: clamp(36px, 4.4vw, 68px);
 }
 
 .entry-period {
-    color: var(--light-gray);
+    font-size: clamp(24px, 2.7vw, 42px);
+    font-weight: 800;
+    font-stretch: 75%;
+    line-height: 1;
+    letter-spacing: -0.02em;
 }
 
 .entry-role {
-    margin-top: 6px;
-    font-size: 1.4rem;
-    color: var(--white-gray);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
 }
 
 .entry-company {
-    margin-top: 2px;
-    font-size: 0.95rem;
-    color: var(--light-gray);
+    color: var(--muted);
 }
 
-.entry-description {
-    margin-top: 12px;
-    max-width: 56ch;
-    font-size: 0.95rem;
-    line-height: 1.7;
-    color: var(--light-gray-text-color);
-}
-
-.is-education .entry-role {
-    color: var(--light-gray-text-color);
+@media only screen and (max-width: 760px) {
+    .entry {
+        grid-template-columns: 1fr;
+    }
 }
 </style>

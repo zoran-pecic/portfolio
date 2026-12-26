@@ -1,8 +1,8 @@
 <template>
     <header class="header" :class="{ 'is-fixed': isFixed }">
-        <div class="container header-inner">
-            <a href="#home" class="logo-link" aria-label="Homepage">
-                <img src="/images/logo.svg" alt="ZP logo" class="logo-img" width="36" height="36">
+        <div class="header-inner">
+            <a href="#home" class="logo-link" aria-label="Zoran Pecić, home">
+                <LogoMark/>
             </a>
 
             <nav class="nav" aria-label="Main navigation">
@@ -26,7 +26,7 @@
                         </a>
                     </li>
                 </ul>
-                <a href="#contact" class="btn btn-outline nav-cta">Get in touch</a>
+                <a href="#contact" class="nav-link nav-cta">Get in touch</a>
 
                 <button
                     ref="menuButton"
@@ -43,7 +43,7 @@
             </nav>
         </div>
 
-        <Teleport to="body">
+        <Teleport to="#teleports">
             <Transition name="overlay">
                 <div
                     v-if="isMobileMenuOpen"
@@ -55,6 +55,7 @@
                     aria-label="Mobile navigation"
                     @click.self="closeMobileMenu()"
                 >
+                    <button class="close-btn" type="button" @click="closeMobileMenu()">Close</button>
                     <nav class="mobile-nav">
                         <a
                             v-for="link in navLinks"
@@ -64,7 +65,7 @@
                             @click="closeMobileMenu(false)"
                         >{{ link.label }}</a>
 
-                        <a href="#contact" class="btn btn-outline mobile-cta" @click="closeMobileMenu(false)">
+                        <a href="#contact" class="mobile-nav-link" @click="closeMobileMenu(false)">
                             Get in touch
                         </a>
                     </nav>
@@ -156,22 +157,20 @@ onUnmounted(() => {
 
 <style scoped>
 .header {
-    /* Overlays the dark hero; pinned (.is-fixed) once the hero scrolls out of view */
+    /* Sits above the slab; pinned (.is-fixed) once the hero scrolls out of view */
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     z-index: 10;
-    color: var(--white-gray);
+    color: var(--ink);
 }
 
 .header.is-fixed {
     position: fixed;
     z-index: 50;
-    background-color: rgba(34, 34, 34, 0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--light-gray-border);
-    animation: headerDrop 0.35s var(--animation-easing);
+    background-color: var(--paper);
+    animation: headerDrop 0.35s var(--easing);
 }
 
 @keyframes headerDrop {
@@ -185,6 +184,7 @@ onUnmounted(() => {
     align-items: center;
     justify-content: space-between;
     height: 72px;
+    padding-inline: var(--gutter);
 }
 
 .is-fixed .header-inner {
@@ -194,11 +194,8 @@ onUnmounted(() => {
 .logo-link {
     display: inline-flex;
     align-items: center;
-}
-
-.logo-img {
-    height: 36px;
-    width: auto;
+    min-width: 44px;
+    min-height: 44px;
 }
 
 .nav {
@@ -217,24 +214,17 @@ onUnmounted(() => {
     position: relative;
     display: inline-block;
     padding-block: 6px;
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
+    font-size: 15px;
+    font-weight: 600;
     text-decoration: none;
-    color: var(--nav-links-text-color);
-    transition: color var(--animation-duration-fast) ease;
-}
-
-.nav-link:hover,
-.nav-link.is-active {
-    color: var(--white-gray);
 }
 
 .nav-indicator {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
-    height: 1px;
+    bottom: 2px;
+    height: 2px;
     background-color: currentColor;
 }
 
@@ -245,28 +235,23 @@ onUnmounted(() => {
     align-items: center;
     gap: 5px;
     background: none;
-    border: 1px solid var(--light-gray-border);
-    border-radius: 6px;
+    border: 0;
     width: 44px;
     height: 44px;
+    margin-right: -10px;
     cursor: pointer;
-    transition: border-color var(--animation-duration-fast) ease;
-}
-
-.hamburger-btn:hover {
-    border-color: var(--white-gray);
 }
 
 .hamburger-line {
     display: block;
-    width: 20px;
-    height: 2px;
-    background-color: var(--light-gray-text-color);
+    width: 24px;
+    height: 3px;
+    background-color: var(--ink);
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
 .hamburger-line.open:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
+    transform: translateY(8px) rotate(45deg);
 }
 
 .hamburger-line.open:nth-child(2) {
@@ -274,40 +259,45 @@ onUnmounted(() => {
 }
 
 .hamburger-line.open:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
+    transform: translateY(-8px) rotate(-45deg);
 }
 
 .mobile-overlay {
     position: fixed;
     inset: 0;
-    background-color: rgba(34, 34, 34, 0.97);
+    background-color: var(--ink);
     z-index: 1000;
     display: flex;
     align-items: center;
-    justify-content: center;
+    padding: var(--gutter);
+}
+
+.close-btn {
+    position: absolute;
+    top: 8px;
+    right: var(--gutter);
+    min-height: 44px;
+    border: 0;
+    background: none;
+    color: var(--paper);
+    font-weight: 600;
+    cursor: pointer;
 }
 
 .mobile-nav {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 28px;
+    gap: 20px;
 }
 
 .mobile-nav-link {
-    font-family: var(--font-mono);
-    font-size: 1.4rem;
-    color: var(--light-gray-text-color);
+    font-size: clamp(36px, 11vw, 64px);
+    font-weight: 800;
+    font-stretch: 125%;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+    color: var(--paper);
     text-decoration: none;
-    transition: color var(--animation-duration-fast) ease;
-}
-
-.mobile-nav-link:hover {
-    color: var(--white-gray);
-}
-
-.mobile-cta {
-    margin-top: 12px;
 }
 
 .overlay-enter-active,
